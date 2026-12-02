@@ -6,6 +6,9 @@ Every release, newest first. Versions follow [Semantic Versioning](https://semve
 
 ### Changed
 
+- **Two locked packages, past new advisories:** semver 3.1.0 to 3.1.3 (CVE-2026-140095) and
+  Airflow's SMTP provider 3.2.0 to 3.2.2 (PYSEC-2026-4396). Nothing else in the lockfile moves,
+  and the audit passes again.
 - **Snowflake's connector, 4.8.1 to 5.2.0,** in the `snowflake` dependency group. The hold on it
   is lifted: version 5 is Snowflake's rewrite of the connector on a Rust core, dbt's Snowflake
   adapter has allowed it since 1.12.5, the version pinned here, and dlt sets no upper bound. The
