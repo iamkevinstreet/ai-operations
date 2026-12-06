@@ -1,0 +1,68 @@
+########################################################################
+#                                                                      #
+#                          config/config.toml                          #
+#                                                                      #
+########################################################################
+# Author:            Kevin Street
+# Created on:        2026-11-08
+# Last modified on:  2026-12-06
+#
+# Every setting the loaders, the build and the DAGs read, at its
+# default. No secrets: those go in config/.env.
+#
+# Each key's name is its section and key joined: [warehouse] path is
+# warehouse_path, and the environment variable WAREHOUSE_PATH overrides
+# it. A nested table is one setting: [ai_ops.apps] is ai_ops_apps. A
+# test keeps this file equal to the defaults in code: this project's
+# own in pipelines/config.py, the shared ones in kds.pipelines.
+
+[warehouse]
+destination = "duckdb"                    # duckdb (here and in CI) | databricks | snowflake
+path = "data/generated/warehouse.duckdb"  # the DuckDB file dlt loads and dbt builds in
+state = "data/generated/dlt"              # dlt's pipeline state: what each load did
+
+[dbt]
+project = "dbt"                           # the dbt project, whose profiles.yml it also holds
+target = "dev"                            # dev: DuckDB | prod: Databricks | snowflake: Snowflake
+threads = 4                               # models dbt builds at once
+
+[github]
+api = "https://api.github.com"            # lists a commit's files
+raw = "https://raw.githubusercontent.com" # serves a file at a commit
+owner = "iamkevinstreet"                  # whose repositories the results come from
+timeout_s = 30.0                          # how long one request may take
+
+[ai_ops]
+dataset = "raw_ai_ops"                    # the schema the apps' results load into
+results = "data/evals/results"            # where each app commits its run files
+prices_repo = "utils"                     # the workbench, whose price list costed every call
+prices_path = "llm/kds/llm/pricing.json"
+# Every version of the price list, by the utils commit that holds it, so a
+# fresh warehouse rebuilds the price history; add a commit when prices change.
+prices_commits = ["09047eb2fbe69745b66d4c87968a8f67a2a60fa9"]
+# The day the load stops at: a run stamped on it or later waits. The apps have
+# published four runs since, Grounded's two judged ones among them, which the
+# marts do not cost yet; moving this day is what lets a newer run in.
+runs_before = 2026-11-08
+
+# Each app's results at one reviewed commit: a load is repeatable, and a new
+# run reaches the warehouse only when its pin and the day above let it. These
+# are each app's main of Dec 6, 2026, which hold the runs loaded before and
+# four later ones.
+[ai_ops.apps]
+grounded-qa = "e3023468be21f9c9f032f59f1f9029a1a6cd367e"
+intake-conflicts-agent = "86a1c36df32ad61a28e31520fdde1cac06e69760"
+eeoc-charge-intake = "535d9145f4b77b898bca847a257a8504c326059c"
+
+[databricks]
+catalog = "kds"                           # the Unity Catalog catalog every schema lives in
+
+[snowflake]
+database = "KDS"                          # the Snowflake database every schema lives in
+
+[files]
+encoding = "utf-8"                        # every file read or written
+
+[log]
+dir = "logs"                              # one YYYY-MM-DD.jsonl file per day
+level = "INFO"                            # DEBUG | INFO | WARNING | ERROR
