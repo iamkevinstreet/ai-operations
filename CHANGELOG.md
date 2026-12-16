@@ -12,6 +12,12 @@ names belongs to that history and is not in this repository.
 
 ## Unreleased
 
+- **orjson is left out until it has a mended release.** Four advisories against orjson 3.13.0, the
+  newest release, have no fix (PYSEC-2026-4403 to 4406), and no release dlt accepts is clear of
+  them. Only dlt asks for orjson, and dlt runs on simplejson when it is not installed, so
+  `pyproject.toml` excludes it and the lock no longer holds it. A build with it and a build without
+  it have the same rows in every table and view but dlt's own state table, which changes on every
+  run. The audit passes again. The exclusion comes out when a mended release is out.
 - **The load stops at a day, and the pins move to Dec 6.** `[ai_ops] runs_before` leaves out a run
   stamped on that day or later, and is set to Nov 8, 2026. Each app's pin moves to its main of
   Dec 6, which holds the runs loaded before and four later ones (Grounded's two judged runs and
