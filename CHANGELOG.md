@@ -12,6 +12,9 @@ names belongs to that history and is not in this repository.
 
 ## Unreleased
 
+- **A way to write from here.** Under the link to the case study, the README gives the email address,
+  with a subject that says the email came from this repository, so a reader who found the project on
+  GitHub can write without going to the site first.
 - **orjson is left out until it has a mended release.** Four advisories against orjson 3.13.0, the
   newest release, have no fix (PYSEC-2026-4403 to 4406), and no release dlt accepts is clear of
   them. Only dlt asks for orjson, and dlt runs on simplejson when it is not installed, so
