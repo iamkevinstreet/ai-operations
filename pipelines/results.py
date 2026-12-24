@@ -6,7 +6,7 @@
 """
 Author:            Kevin Street
 Created on:        2026-11-08
-Last modified on:  2026-11-08
+Last modified on:  2026-12-24
 
 Turns each run file an app commits into rows of the raw tables.
 
@@ -367,12 +367,11 @@ def _kds(run: KdsRun | None = None, part: dict[str, Any] | None = None) -> Table
     tables: Tables = defaultdict(list)
     # log.debug("Walks every case")
     for case in run.results:
-        # log.debug("Names the case's part of every row")
-        key = part | {CASE_ID: case.case_id}
         # log.debug("Adds the case's row")
         tables["cases"].append(
             CaseRow(
-                **key,
+                **part,
+                case_id=case.case_id,
                 ok=case.ok,
                 error_message=case.error,
                 latency_ms=case.latency_ms,
@@ -382,10 +381,11 @@ def _kds(run: KdsRun | None = None, part: dict[str, Any] | None = None) -> Table
         )
         # log.debug("Adds a row per numeric score")
         tables["scores"] += [
-            ScoreRow(**key, metric=k, metric_value=v) for k, v in _numbers(case.scores).items()
+            ScoreRow(**part, case_id=case.case_id, metric=k, metric_value=v)
+            for k, v in _numbers(case.scores).items()
         ]
         # log.debug("Adds a row per tag")
-        tables[TAGS_TABLE] += [TagRow(**key, tag=t) for t in case.tags]
+        tables[TAGS_TABLE] += [TagRow(**part, case_id=case.case_id, tag=t) for t in case.tags]
     # log.debug("Returns the rows")
     return dict(tables)
 

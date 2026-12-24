@@ -12,6 +12,13 @@ names belongs to that history and is not in this repository.
 
 ## Unreleased
 
+- **The workbench format's rows take their case id by name.** `_kds` joined the shared parts and
+  a case's id with `|` and spread the result into `CaseRow`, `ScoreRow` and `TagRow`. mypy 2.4.1
+  typed the result's values `Any`; mypy 2.5.0 types them `Any | str` and refuses the three calls,
+  so the update to 2.5.0 failed the checks. Each of those rows now takes its case id as a keyword
+  of its own, beside the shared parts, as a retrieval row already did, so mypy checks the id as a
+  string. The rows are the same: the six fixture runs parse to the same 277 rows as before, and
+  the types pass on mypy 2.4.1 and on 2.5.0.
 - **A way to write from here.** Under the link to the case study, the README gives the email address,
   with a subject that says the email came from this repository, so a reader who found the project on
   GitHub can write without going to the site first.
