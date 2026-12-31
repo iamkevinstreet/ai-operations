@@ -27,7 +27,7 @@ dependencies = [
   "kds-logs>=0.8.0,<0.9",
   "kds-pipelines>=0.8.0,<0.9",
   # dlt supports DuckDB below 2.0, so the lock holds DuckDB 1.5.
-  "dlt[duckdb]==1.32.0",
+  "dlt[duckdb]==1.34.0",
   "dbt-core==1.12.7",
   "dbt-duckdb==1.12.0",
 ]
@@ -40,7 +40,7 @@ dev = [
   "mypy>=1.13",
   "pip-audit>=2.7",
   "pytest>=8.3",
-  "ruff==0.17.7",
+  "ruff==0.17.8",
   "types-PyYAML>=6.0",
   "types-requests>=2.32",
   "kds-standards>=0.8.0,<0.9",
@@ -49,7 +49,7 @@ dev = [
 airflow = ["apache-airflow==3.4.1"]
 # The production warehouse: dbt's Databricks adapter and dlt's Databricks destination.
 # dlt has its version in the pin above alone, so that one update raises it for all three databases.
-databricks = ["dbt-databricks==1.13.1", "dlt[databricks]"]
+databricks = ["dbt-databricks==1.13.2", "dlt[databricks]"]
 # The other production warehouse: dbt's Snowflake adapter and dlt's Snowflake destination. Both
 # run on Snowflake's connector, so it is pinned here too: a new version of it arrives as a change
 # of its own, as 5.0 did, its rewrite on a Rust core.
